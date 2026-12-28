@@ -62,6 +62,8 @@ with tempfile.TemporaryDirectory() as tmp:
         if restart_test:
             compose('stop','worker')
         try:
+            # O login troca a sessão. Inicialize o CSRF antes dos POSTs concorrentes.
+            alice('/csrf')
             with ThreadPoolExecutor(max_workers=6) as pool:
                 accepted = set(pool.map(upload,[video.read_bytes()]*12))
             assert len(accepted)==12
