@@ -21,6 +21,11 @@ jobs:
       - run: python3 smoke.py --restart-test
         env:
           FIAPX_URL: http://127.0.0.1:8080
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fiapx-java
+          path: target/*-exec.jar
+          if-no-files-found: error
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -28,6 +33,6 @@ jobs:
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
           docker tag fiapx:local "$image"
-          docker push "$image"
+          docker push --platform linux/amd64 "$image"
 
 
