@@ -1,12 +1,12 @@
 # FIAP X | Vídeo para PNG
 
-Implementação em Java 21 e Spring Boot. Os arquivos Go e o Dockerfile original permanecem na raiz para comparação. A versão Java usa Dockerfile.java21.
+Implementação em Java 21 e Spring Boot. O Docker Compose usa Dockerfile.java21. Consulte o [roteiro de entrega](ENTREGA.md) e a [pipeline](.github/workflows/java.yml).
 
 ## Executar
 
-Na raiz do repositório, entre na pasta com `cd fiapx-java`. Execute os comandos abaixo nessa pasta.
+Execute os comandos na raiz do repositório clonado.
 
-Com Docker Desktop ativo, execute `docker compose up --build` dentro de `fiapx-java`. Abra http://localhost:8080, crie uma conta, selecione um ou mais vídeos e clique em **Enviar vídeos**. A lista é atualizada a cada três segundos. Use **Baixar ZIP** após a conclusão. Para parar preservando os volumes, execute `docker compose down`.
+Com Docker Desktop ativo, execute `docker compose up --build` na raiz. Abra http://localhost:8080, crie uma conta, selecione um ou mais vídeos e clique em **Enviar vídeos**. A lista é atualizada a cada três segundos. Use **Baixar ZIP** após a conclusão. Para parar preservando os volumes, execute `docker compose down`.
 
 Para executar no Windows sem Docker, use `.\iniciar.ps1` no PowerShell. O script usa Java 21, gera o JAR com Maven se estiver ausente e procura FFmpeg na variável FFMPEG, na pasta de ferramentas de teste ou no PATH. Após alterar o código, rode `mvn verify` antes de iniciar. Em outros sistemas com FFmpeg no PATH, execute `mvn verify` e `java -jar target/fiapx-1.0.0-exec.jar --server.address=127.0.0.1`. O modo local reúne API e processamento numa JVM com H2 em data/. As contas locais são independentes das contas do Compose.
 
@@ -51,6 +51,7 @@ O Go aguardava a conversão no upload. Agora consulte o id na listagem para obte
 ## Limites operacionais
 
 Configuração de demonstração local. Defina DB_PASSWORD antes de inicializar o banco fora do ambiente de teste. Para produção, configure TLS, limites de disco, retenção de falhas e arquivos órfãos, isolamento do FFmpeg e monitoramento. O limite de upload não limita o tamanho dos PNGs. O volume compartilhado atende um host. Vários hosts exigem armazenamento compartilhado e réplicas da API precisam compartilhar sessões ou usar afinidade.
+
 
 
 

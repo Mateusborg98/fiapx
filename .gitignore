@@ -1,0 +1,10 @@
+target/
+data/
+uploads/
+outputs/
+temp/
+__MACOSX/
+*.pdf
+.env
+.idea/
+*.iml
